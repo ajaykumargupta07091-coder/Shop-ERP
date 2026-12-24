@@ -342,6 +342,7 @@ export const hi = {
     exceedsInvoiceRemaining: "भुगतान इस चालान की शेष राशि से अधिक है।",
     exceedsPurchaseRemaining: "भुगतान इस खरीद की शेष राशि से अधिक है।",
     invalidPurchaseItems: "अमान्य खरीद आइटम।",
+    invalidSaleItems: "अमान्य बिक्री आइटम।",
     cannotDeleteSaleWithPayments: "दर्ज भुगतान वाली बिक्री को हटाया नहीं जा सकता।",
     cannotDeletePurchaseWithPayments: "दर्ज भुगतान वाली खरीद को हटाया नहीं जा सकता।",
     paymentNotFound: "भुगतान नहीं मिला।",

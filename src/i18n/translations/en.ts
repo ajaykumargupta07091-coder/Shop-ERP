@@ -342,6 +342,7 @@ export const en = {
     exceedsInvoiceRemaining: "Payment exceeds the remaining balance of this invoice.",
     exceedsPurchaseRemaining: "Payment exceeds the remaining balance of this purchase.",
     invalidPurchaseItems: "Invalid purchase items.",
+    invalidSaleItems: "Invalid sale items.",
     cannotDeleteSaleWithPayments: "Cannot delete a sale with recorded payments.",
     cannotDeletePurchaseWithPayments: "Cannot delete a purchase with recorded payments.",
     paymentNotFound: "Payment not found.",

@@ -77,6 +77,7 @@ const exactMessages: Record<string, ErrorKey> = {
   "Payment exceeds the remaining balance of this invoice.": "exceedsInvoiceRemaining",
   "Payment exceeds the remaining balance of this purchase.": "exceedsPurchaseRemaining",
   "Invalid purchase items.": "invalidPurchaseItems",
+  "Invalid sale items.": "invalidSaleItems",
   "Cannot delete a sale with recorded payments.": "cannotDeleteSaleWithPayments",
   "Cannot delete a purchase with recorded payments.": "cannotDeletePurchaseWithPayments",
   "Payment not found.": "paymentNotFound",
