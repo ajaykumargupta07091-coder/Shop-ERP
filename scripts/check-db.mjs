@@ -1,6 +1,22 @@
-import Database from "better-sqlite3";
+import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-const db = new Database("prisma/dev.db", { readonly: true });
-const result = db.pragma("integrity_check");
-console.log(JSON.stringify(result, null, 2));
-db.close();
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  console.error("DATABASE_URL is not set.");
+  process.exit(1);
+}
+
+const adapter = new PrismaPg(connectionString);
+const prisma = new PrismaClient({ adapter });
+
+async function main() {
+  const result = await prisma.$queryRaw`SELECT 1 AS ok`;
+  console.log(JSON.stringify(result, null, 2));
+  await prisma.$disconnect();
+}
+
+main().catch((error) => {
+  console.error(error?.message ?? error);
+  process.exit(1);
+});
