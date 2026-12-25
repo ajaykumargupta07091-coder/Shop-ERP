@@ -1,0 +1,53 @@
+name: Supabase Database Heartbeat
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 IST
+    - cron: "30 3 * * *"
+    # 15:30 UTC = 21:00 IST
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-heartbeat
+  cancel-in-progress: false
+
+jobs:
+  heartbeat:
+    name: Ping database heartbeat endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call heartbeat endpoint
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${APP_URL}" ]; then
+            echo "APP_URL repository variable is not set." >&2
+            exit 1
+          fi
+
+          if [ -z "${CRON_SECRET}" ]; then
+            echo "CRON_SECRET repository secret is not set." >&2
+            exit 1
+          fi
+
+          if [[ ! "${APP_URL}" =~ ^https:// ]]; then
+            echo "APP_URL must start with https://." >&2
+            exit 1
+          fi
+
+          URL="${APP_URL%/}/api/cron/db-heartbeat"
+          HTTP_STATUS="$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" --connect-timeout 10 --max-time 30 --retry 0 --header "Authorization: Bearer ${CRON_SECRET}" "${URL}")"
+
+          echo "Heartbeat HTTP status: ${HTTP_STATUS}"
+          if [ "${HTTP_STATUS}" != "200" ]; then
+            echo "Heartbeat failed." >&2
+            exit 1
+          fi
